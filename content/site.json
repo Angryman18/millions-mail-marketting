@@ -1,8 +1,8 @@
 {
   "site": {
     "name": "Millions Mail",
-    "tagline": "Email campaigns, powered by your SMTP.",
-    "title": "Millions Mail — Email Campaigns Powered by Your SMTP",
+    "tagline": "Reach millions. Track every send.",
+    "title": "Millions Mail — Create, Schedule & Track Email Campaigns",
     "description": "Create, schedule, and run email campaigns on your own SMTP infrastructure. Connect Gmail, Amazon SES, SendGrid, Mailgun, or any SMTP server, import a CSV audience, and track every send.",
     "locale": "en_US",
     "language": "en",
