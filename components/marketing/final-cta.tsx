@@ -1,41 +1,27 @@
-import { Button } from "@/components/ui/button";
+import { NotifyForm } from "@/components/marketing/notify-form";
 import { Container } from "@/components/ui/container";
-import { IconArrowRight } from "@/components/ui/icons";
+import { content } from "@/lib/content";
 
 export function FinalCta() {
+  const { finalCta, notifyForm } = content;
+
   return (
-    <section className="px-4 pb-16 sm:px-6 lg:px-10">
-      <div
-        className="cta-gradient relative overflow-hidden rounded-[var(--radius-lg)]"
-        data-reveal
-      >
-        <div
-          className="pointer-events-none absolute inset-0 opacity-20"
-          style={{
-            backgroundImage:
-              "linear-gradient(to right, rgba(255,255,255,0.18) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.18) 1px, transparent 1px)",
-            backgroundSize: "44px 44px",
-          }}
-          aria-hidden="true"
-        />
-        <Container className="relative py-16 text-center sm:py-20">
-          <h2 className="headline-lg text-[var(--on-primary)]">
-            Your Next Campaign Starts Here.
+    <section aria-labelledby="cta-title" className="px-4 pb-16 sm:px-6 lg:px-10">
+      <div className="cta-surface relative isolate overflow-hidden rounded-[var(--radius-xl)]">
+        <div className="bg-grid-inverse pointer-events-none absolute inset-0 -z-10 opacity-70" aria-hidden="true" />
+        <Container className="py-16 text-center sm:py-20">
+          <h2 id="cta-title" className="headline-lg text-on-primary">
+            {finalCta.title}
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-[1.125rem] leading-relaxed text-[color-mix(in_srgb,var(--on-primary)_86%,transparent)]">
-            Bring your SMTP. Bring your audience. We&apos;ll handle the campaign
-            execution.
+          <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-[color-mix(in_srgb,var(--on-primary)_86%,transparent)]">
+            {finalCta.description}
           </p>
-          <div className="mt-8">
-            <Button
-              href="/#features"
-              size="lg"
-              className="bg-surface-container-lowest text-primary hover:bg-surface-container-low"
-            >
-              Explore Features
-              <IconArrowRight className="h-4 w-4" />
-            </Button>
-          </div>
+          <NotifyForm
+            copy={{ ...notifyForm, hint: finalCta.formHint }}
+            source="footer-cta"
+            inverse
+            className="mx-auto mt-8"
+          />
         </Container>
       </div>
     </section>

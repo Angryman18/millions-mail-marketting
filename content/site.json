@@ -1,0 +1,864 @@
+{
+  "site": {
+    "name": "Millions Mail",
+    "tagline": "Email campaigns, powered by your SMTP.",
+    "title": "Millions Mail — Email Campaigns Powered by Your SMTP",
+    "description": "Create, schedule, and run email campaigns on your own SMTP infrastructure. Connect Gmail, Amazon SES, SendGrid, Mailgun, or any SMTP server, import a CSV audience, and track every send.",
+    "locale": "en_US",
+    "language": "en",
+    "themeColor": "#f9f9ff",
+    "category": "BusinessApplication",
+    "keywords": [
+      "email campaign software",
+      "bring your own SMTP",
+      "SMTP email marketing",
+      "bulk email sender",
+      "Amazon SES campaigns",
+      "SendGrid campaigns",
+      "Mailgun campaigns",
+      "Gmail SMTP campaigns",
+      "email campaign scheduling",
+      "SMTP rate limiting",
+      "CSV email list import",
+      "email campaign reports"
+    ],
+    "ogImage": {
+      "alt": "Millions Mail — Powerful campaigns. Effortless execution.",
+      "headline": "Powerful campaigns. Effortless execution.",
+      "subline": "Create, schedule, and run campaigns while keeping control of your sending infrastructure.",
+      "footer": "Beta coming soon"
+    }
+  },
+  "nav": {
+    "links": [
+      {
+        "href": "/#features",
+        "label": "Features"
+      },
+      {
+        "href": "/#how-it-works",
+        "label": "How it works"
+      },
+      {
+        "href": "/#pricing",
+        "label": "Pricing"
+      },
+      {
+        "href": "/#about",
+        "label": "About"
+      },
+      {
+        "href": "/#faq",
+        "label": "FAQ"
+      }
+    ],
+    "cta": {
+      "href": "/#waitlist",
+      "label": "Join the waitlist"
+    },
+    "openLabel": "Open menu",
+    "closeLabel": "Close menu"
+  },
+  "notifyForm": {
+    "label": "Email address",
+    "placeholder": "you@company.com",
+    "submit": "Notify me",
+    "hint": "Be the first to know when we launch. No spam, ever.",
+    "invalidEmail": "Please enter a valid email address.",
+    "dialog": {
+      "title": "Quick check",
+      "body": "Confirm you're not a robot to get launch updates at",
+      "loading": "Loading verification…",
+      "pending": "Adding you to the list…",
+      "loadError": "Couldn't load verification. Please retry.",
+      "close": "Close"
+    },
+    "success": {
+      "title": "You're on the list!",
+      "titleExisting": "You're already on the list",
+      "body": "We'll email you as soon as we launch.",
+      "done": "Done"
+    }
+  },
+  "hero": {
+    "badge": "Coming soon · Private beta",
+    "title": "Powerful campaigns.",
+    "titleAccent": "Effortless execution.",
+    "description": "Create, schedule, and run email campaigns while keeping control of your sending infrastructure. Connect your SMTP provider, upload your audience, and let the platform handle the rest.",
+    "providersLabel": "Works with",
+    "providers": [
+      "Gmail",
+      "Amazon SES",
+      "SendGrid",
+      "Mailgun",
+      "Custom SMTP"
+    ],
+    "preview": {
+      "label": "Campaign dashboard preview: Product Launch — August is sending at 25 emails per minute, 68% complete.",
+      "header": {
+        "kicker": "Workspace / Campaigns",
+        "title": "Product Launch — August",
+        "badge": {
+          "label": "Sending",
+          "tone": "warning",
+          "live": true
+        }
+      },
+      "blocks": [
+        {
+          "type": "stats",
+          "columns": 4,
+          "items": [
+            {
+              "label": "Delivered",
+              "value": "32,812"
+            },
+            {
+              "label": "Contacts",
+              "value": "48,240"
+            },
+            {
+              "label": "Failed",
+              "value": "214"
+            },
+            {
+              "label": "Progress",
+              "value": "68%"
+            }
+          ]
+        },
+        {
+          "type": "meter",
+          "label": "Sending progress",
+          "value": "32,812 / 48,240",
+          "percent": 68,
+          "badges": [
+            {
+              "label": "25 emails/min",
+              "tone": "outline"
+            },
+            {
+              "label": "Rate limit protected",
+              "tone": "success"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "label": "SMTP server",
+          "items": [
+            {
+              "title": "Amazon SES",
+              "meta": "email-smtp.us-east-1.amazonaws.com",
+              "badge": {
+                "label": "Verified",
+                "tone": "success"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "pillars": [
+    {
+      "icon": "server",
+      "label": "Bring your SMTP"
+    },
+    {
+      "icon": "gauge",
+      "label": "Respect provider limits"
+    },
+    {
+      "icon": "calendar",
+      "label": "Schedule up to 7 days"
+    },
+    {
+      "icon": "chart",
+      "label": "Track every send"
+    }
+  ],
+  "features": {
+    "eyebrow": "Features",
+    "title": "Everything you need to run better email campaigns.",
+    "description": "From importing your audience to watching a campaign complete, every step is designed to make email operations simple and reliable.",
+    "items": [
+      {
+        "icon": "layers",
+        "title": "Campaign management",
+        "description": "Create and manage multiple email campaigns from a single dashboard — name, subject, audience, SMTP server, and send time in one view.",
+        "wide": true,
+        "blocks": [
+          {
+            "type": "fields",
+            "rows": [
+              {
+                "label": "Name",
+                "value": "Product Launch — August"
+              },
+              {
+                "label": "Subject",
+                "value": "Introducing the new workspace"
+              },
+              {
+                "label": "Audience",
+                "value": "customers.csv · 24,532"
+              },
+              {
+                "label": "SMTP",
+                "value": "Amazon SES"
+              },
+              {
+                "label": "Status",
+                "value": "Scheduled"
+              },
+              {
+                "label": "Send time",
+                "value": "Fri, 10:30 AM"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "icon": "gauge",
+        "title": "Smart rate limiting",
+        "description": "Sending is paced to the configured limits of your SMTP provider instead of blasting everything at once.",
+        "blocks": [
+          {
+            "type": "meter",
+            "label": "SMTP limit: 30/min",
+            "value": "28/min",
+            "percent": 93,
+            "badges": [
+              {
+                "label": "Protected",
+                "tone": "success"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "icon": "server",
+        "title": "Bring your own SMTP",
+        "description": "Connect Gmail, Amazon SES, SendGrid, Mailgun, or any custom SMTP server.",
+        "blocks": [
+          {
+            "type": "chips",
+            "items": [
+              "Gmail",
+              "Amazon SES",
+              "SendGrid",
+              "Mailgun",
+              "Custom SMTP"
+            ],
+            "note": "Your SMTP. Your infrastructure. Your control."
+          }
+        ]
+      },
+      {
+        "icon": "chart",
+        "title": "Live campaign progress",
+        "description": "See emails delivered, total contacts, failed sends, and completion percentage while the campaign is still running.",
+        "wide": true,
+        "blocks": [
+          {
+            "type": "stats",
+            "columns": 4,
+            "items": [
+              {
+                "label": "Delivered",
+                "value": "32,812"
+              },
+              {
+                "label": "Contacts",
+                "value": "48,240"
+              },
+              {
+                "label": "Failed",
+                "value": "214"
+              },
+              {
+                "label": "Progress",
+                "value": "68%"
+              }
+            ]
+          },
+          {
+            "type": "meter",
+            "label": "Completion",
+            "value": "25 / 30 emails per min",
+            "percent": 68
+          }
+        ]
+      },
+      {
+        "icon": "calendar",
+        "title": "Campaign scheduling",
+        "description": "Pick the send window in advance — campaigns can be scheduled up to 7 days ahead and start automatically.",
+        "wide": true,
+        "blocks": [
+          {
+            "type": "calendar",
+            "days": [
+              "Mon",
+              "Tue",
+              "Wed",
+              "Thu",
+              "Fri",
+              "Sat",
+              "Sun"
+            ],
+            "active": 4,
+            "badge": {
+              "label": "Campaign scheduled",
+              "tone": "brand"
+            },
+            "time": "Friday, 10:30 AM",
+            "note": "Up to 7 days in advance"
+          }
+        ]
+      },
+      {
+        "icon": "shield",
+        "title": "SMTP verification",
+        "description": "Every server is tested before it can be used, so campaigns never start on a broken configuration.",
+        "blocks": [
+          {
+            "type": "checklist",
+            "items": [
+              "Connection",
+              "Authentication",
+              "Sending test",
+              "Configuration valid"
+            ],
+            "badge": {
+              "label": "SMTP ready",
+              "tone": "success"
+            }
+          }
+        ]
+      },
+      {
+        "icon": "file",
+        "title": "CSV audience import",
+        "description": "Upload a CSV of your audience. Columns are parsed, addresses validated, and you get a clear import summary.",
+        "blocks": [
+          {
+            "type": "meter",
+            "label": "customers.csv",
+            "value": "24,532 contacts",
+            "percent": 100,
+            "tone": "success",
+            "badges": [
+              {
+                "label": "Validated",
+                "tone": "success"
+              }
+            ],
+            "note": "Columns: email, first_name, company"
+          }
+        ]
+      },
+      {
+        "icon": "report",
+        "title": "Campaign reports",
+        "description": "When a campaign finishes, review how many emails were delivered, how many failed, and whether the whole list completed.",
+        "wide": true,
+        "blocks": [
+          {
+            "type": "stats",
+            "columns": 4,
+            "items": [
+              {
+                "label": "Delivered",
+                "value": "48,026"
+              },
+              {
+                "label": "Contacts",
+                "value": "48,240"
+              },
+              {
+                "label": "Failed",
+                "value": "214"
+              },
+              {
+                "label": "Complete",
+                "value": "100%"
+              }
+            ]
+          },
+          {
+            "type": "note",
+            "text": "Failed sends and remaining contacts are included in the finished report."
+          }
+        ]
+      }
+    ]
+  },
+  "howItWorks": {
+    "eyebrow": "How it works",
+    "title": "From SMTP to campaign in minutes.",
+    "description": "Four steps from connecting your server to reading the final report.",
+    "steps": [
+      {
+        "title": "Connect SMTP",
+        "description": "Add and verify your Gmail, Amazon SES, SendGrid, Mailgun, or custom SMTP server."
+      },
+      {
+        "title": "Import your audience",
+        "description": "Upload a CSV and let the platform parse, validate, and prepare your contact list."
+      },
+      {
+        "title": "Create & schedule",
+        "description": "Build the campaign, choose the SMTP server and audience, and schedule when it should run."
+      },
+      {
+        "title": "Track progress",
+        "description": "Watch delivered, failed, and remaining counts live, then review the completed campaign report."
+      }
+    ]
+  },
+  "showcase": [
+    {
+      "eyebrow": "Campaigns",
+      "title": "Control every campaign.",
+      "description": "Compose the message, choose the audience, pick a verified SMTP server, and decide exactly when it should send.",
+      "points": [
+        "Name, subject, audience, and SMTP in one view",
+        "Schedule up to 7 days ahead",
+        "Rate limits applied before the first email leaves"
+      ],
+      "panel": {
+        "header": {
+          "kicker": "New campaign",
+          "title": "Product Launch — August",
+          "badge": {
+            "label": "Draft",
+            "tone": "brand"
+          }
+        },
+        "blocks": [
+          {
+            "type": "fields",
+            "layout": "grid",
+            "rows": [
+              {
+                "label": "Subject",
+                "value": "Introducing the new workspace"
+              },
+              {
+                "label": "From",
+                "value": "hello@yourdomain.com"
+              },
+              {
+                "label": "Audience",
+                "value": "customers.csv · 24,532 contacts"
+              },
+              {
+                "label": "SMTP",
+                "value": "Amazon SES · Verified"
+              },
+              {
+                "label": "Schedule",
+                "value": "Friday, 10:30 AM"
+              },
+              {
+                "label": "Rate limit",
+                "value": "30 emails / minute"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "eyebrow": "Progress",
+      "title": "Know what's happening.",
+      "description": "Watch how many emails were delivered, how many contacts remain, and how many failed — while the campaign is still running.",
+      "points": [
+        "Delivered, remaining, and failed counts",
+        "Campaign completion percentage",
+        "Live rate-limit status for the active SMTP server"
+      ],
+      "panel": {
+        "header": {
+          "kicker": "Live progress",
+          "title": "Product Launch — August",
+          "badge": {
+            "label": "Sending",
+            "tone": "warning",
+            "live": true
+          }
+        },
+        "blocks": [
+          {
+            "type": "stats",
+            "columns": 4,
+            "items": [
+              {
+                "label": "Delivered",
+                "value": "32,812"
+              },
+              {
+                "label": "Remaining",
+                "value": "15,214"
+              },
+              {
+                "label": "Failed",
+                "value": "214"
+              },
+              {
+                "label": "Progress",
+                "value": "68%"
+              }
+            ]
+          },
+          {
+            "type": "meter",
+            "label": "Campaign completion",
+            "value": "32,812 / 48,240",
+            "percent": 68,
+            "badges": [
+              {
+                "label": "25 emails/min",
+                "tone": "outline"
+              },
+              {
+                "label": "Rate limit 25 / 30",
+                "tone": "success"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "eyebrow": "Infrastructure",
+      "title": "Never guess about your SMTP.",
+      "description": "Add multiple providers, run verification, and only promote servers that pass connection, authentication, and send tests.",
+      "points": [
+        "Gmail, Amazon SES, SendGrid, Mailgun, or custom",
+        "Verification required before campaign use",
+        "Clear ready and testing states per server"
+      ],
+      "panel": {
+        "header": {
+          "kicker": "SMTP servers",
+          "title": "Connected infrastructure",
+          "badge": {
+            "label": "3 configured",
+            "tone": "outline"
+          }
+        },
+        "blocks": [
+          {
+            "type": "list",
+            "items": [
+              {
+                "title": "Amazon SES",
+                "meta": "email-smtp.us-east-1.amazonaws.com",
+                "badge": {
+                  "label": "Ready",
+                  "tone": "success"
+                }
+              },
+              {
+                "title": "SendGrid",
+                "meta": "smtp.sendgrid.net",
+                "badge": {
+                  "label": "Ready",
+                  "tone": "success"
+                }
+              },
+              {
+                "title": "Workspace Gmail",
+                "meta": "smtp.gmail.com",
+                "badge": {
+                  "label": "Testing",
+                  "tone": "warning"
+                }
+              }
+            ]
+          },
+          {
+            "type": "checklist",
+            "label": "Last verification",
+            "columns": 2,
+            "items": [
+              "Connection",
+              "Authentication",
+              "Sending test",
+              "Configuration valid"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "reliability": {
+    "eyebrow": "Reliability",
+    "title": "Built around reliable sending.",
+    "description": "The platform doesn't replace your SMTP provider. It works with your infrastructure and handles campaign orchestration, scheduling, rate limits, and reporting around it.",
+    "items": [
+      {
+        "icon": "gauge",
+        "title": "Respect rate limits",
+        "description": "Sending is paced so you never overwhelm your SMTP provider."
+      },
+      {
+        "icon": "shield",
+        "title": "Validate before sending",
+        "description": "SMTP servers are tested before they can be used in a campaign."
+      },
+      {
+        "icon": "activity",
+        "title": "Controlled execution",
+        "description": "Campaigns progress according to your configured sending limits."
+      },
+      {
+        "icon": "report",
+        "title": "Transparent reporting",
+        "description": "See delivered, failed, and remaining contacts, plus campaign completion."
+      }
+    ]
+  },
+  "pricing": {
+    "eyebrow": "Pricing",
+    "title": "Pricing is coming soon.",
+    "description": "We're finalizing plans that keep the platform simple, predictable, and affordable. Details will be published at launch.",
+    "card": {
+      "eyebrow": "Early access",
+      "title": "The product is still being finished.",
+      "body": "No invented plans. No placeholder prices. Pricing will appear here when it is ready.",
+      "points": [
+        "Simple, predictable plans",
+        "Waitlist members hear first",
+        "No sending markup — you bring the SMTP"
+      ]
+    }
+  },
+  "about": {
+    "eyebrow": "About",
+    "title": "Email infrastructure shouldn't feel complicated.",
+    "paragraphs": [
+      "Most email tools either hide the sending layer or force you onto someone else's infrastructure. Both options trade away control for convenience.",
+      "Millions Mail is built for the opposite case: you already have SMTP — Gmail, Amazon SES, SendGrid, Mailgun, or your own server — and you need a precise way to create campaigns, import audiences, respect provider limits, and watch the send complete.",
+      "The work is orchestration. Verify the server. Pace the send. Schedule the window. Track delivered, failed, and remaining. Keep the operator in command of the infrastructure they already trust."
+    ],
+    "values": [
+      {
+        "title": "Simplicity",
+        "text": "Campaign operations should not require a specialist team just to press send."
+      },
+      {
+        "title": "Reliability",
+        "text": "Sending is paced, verified, and observable so the work stays predictable."
+      },
+      {
+        "title": "Transparency",
+        "text": "Every campaign leaves a clear record of what was delivered, what failed, and what remains."
+      },
+      {
+        "title": "User control",
+        "text": "Your SMTP, your audience, your reputation. The platform orchestrates; it does not take over."
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Answers before you start.",
+    "description": "The essentials about SMTP, scheduling, audiences, and launch timing.",
+    "items": [
+      {
+        "question": "What SMTP providers can I use?",
+        "answer": "Connect supported SMTP providers such as Gmail, Amazon SES, SendGrid, Mailgun, or any custom SMTP server. If it speaks SMTP, you can bring it."
+      },
+      {
+        "question": "Do you provide SMTP servers?",
+        "answer": "No. Millions Mail does not require a proprietary sending server. You bring your own SMTP infrastructure and keep full control of deliverability, reputation, and provider choice."
+      },
+      {
+        "question": "Does the platform respect SMTP rate limits?",
+        "answer": "Yes. Campaign sending is paced according to the configured or provider limits for each SMTP server, so you do not overwhelm your infrastructure."
+      },
+      {
+        "question": "Can I upload a CSV?",
+        "answer": "Yes. Upload a CSV containing your email audience. The platform parses columns, validates addresses, and prepares the list for campaign use."
+      },
+      {
+        "question": "Can I schedule campaigns?",
+        "answer": "Yes. Campaigns can be scheduled up to 7 days in advance, then run automatically at the selected time."
+      },
+      {
+        "question": "Can I connect multiple SMTP servers?",
+        "answer": "Yes. Add multiple SMTP servers, verify each one, and choose which server a campaign should use."
+      },
+      {
+        "question": "Is pricing available?",
+        "answer": "Not yet. Pricing will be announced at launch, and waitlist members will hear first."
+      }
+    ]
+  },
+  "finalCta": {
+    "title": "Your next campaign starts here.",
+    "description": "Bring your SMTP. Bring your audience. We'll handle the campaign execution.",
+    "formHint": "Join the waitlist — we'll email you once, at launch."
+  },
+  "footer": {
+    "blurb": "Create, schedule, and run email campaigns on the SMTP infrastructure you already control.",
+    "columns": [
+      {
+        "title": "Product",
+        "links": [
+          {
+            "href": "/#features",
+            "label": "Features"
+          },
+          {
+            "href": "/#how-it-works",
+            "label": "How it works"
+          },
+          {
+            "href": "/#pricing",
+            "label": "Pricing"
+          },
+          {
+            "href": "/#faq",
+            "label": "FAQ"
+          }
+        ]
+      },
+      {
+        "title": "Company",
+        "links": [
+          {
+            "href": "/#about",
+            "label": "About"
+          },
+          {
+            "href": "/contact",
+            "label": "Contact"
+          }
+        ]
+      },
+      {
+        "title": "Legal",
+        "links": [
+          {
+            "href": "/privacy",
+            "label": "Privacy"
+          },
+          {
+            "href": "/terms",
+            "label": "Terms"
+          }
+        ]
+      }
+    ],
+    "copyright": "© {year} Millions Mail. All rights reserved.",
+    "status": "Coming soon."
+  },
+  "pages": {
+    "contact": {
+      "path": "/contact",
+      "title": "Contact",
+      "description": "How to reach the Millions Mail team while the product is in its coming-soon stage.",
+      "eyebrow": "Company",
+      "heading": "Contact",
+      "body": "We're still in a coming-soon stage and not staffing a public inbox yet. Join the waitlist and we'll reach out when the product launches.",
+      "cta": {
+        "href": "/#waitlist",
+        "label": "Join the waitlist"
+      }
+    },
+    "privacy": {
+      "path": "/privacy",
+      "title": "Privacy Policy",
+      "description": "How the Millions Mail website handles waitlist sign-ups and visitor information.",
+      "eyebrow": "Legal",
+      "heading": "Privacy",
+      "updated": "Last updated: November 2026",
+      "sections": [
+        {
+          "paragraphs": [
+            "Millions Mail is in a coming-soon stage. This page describes what this marketing website collects today. A complete privacy policy will be published before the product launches."
+          ]
+        },
+        {
+          "heading": "What we collect",
+          "paragraphs": [
+            "If you join the waitlist, we store the email address you submit, the time you signed up, and your browser's user-agent string. We do not create accounts or collect payment details on this website."
+          ]
+        },
+        {
+          "heading": "Bot protection",
+          "paragraphs": [
+            "Waitlist sign-ups are protected by Cloudflare Turnstile, which processes technical signals such as your IP address to tell people from automated traffic. The Turnstile script loads only once you start using the sign-up form."
+          ]
+        },
+        {
+          "heading": "How we use it",
+          "paragraphs": [
+            "We use waitlist emails only to tell you about the launch and early access. We will not sell your information."
+          ]
+        },
+        {
+          "heading": "Contact",
+          "paragraphs": [
+            "To have your email removed from the waitlist, reply to any message we send you or reach us through the contact page."
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "path": "/terms",
+      "title": "Terms of Use",
+      "description": "Terms of use for the Millions Mail marketing website.",
+      "eyebrow": "Legal",
+      "heading": "Terms",
+      "updated": "Last updated: November 2026",
+      "sections": [
+        {
+          "paragraphs": [
+            "These terms apply to this marketing website. They will be replaced with a complete agreement before the product is generally available."
+          ]
+        },
+        {
+          "heading": "The service",
+          "paragraphs": [
+            "Millions Mail is not yet generally available. Browsing this site or joining the waitlist does not create a paid subscription or a guaranteed launch date."
+          ]
+        },
+        {
+          "heading": "Acceptable use",
+          "paragraphs": [
+            "Do not attempt to disrupt the site or misuse any future product features described here."
+          ]
+        },
+        {
+          "heading": "No warranty",
+          "paragraphs": [
+            "The site is provided as-is while the product is in development. Features described on this site may change before launch."
+          ]
+        },
+        {
+          "heading": "Contact",
+          "paragraphs": [
+            "Questions about these terms can be sent through the contact page."
+          ]
+        }
+      ]
+    },
+    "notFound": {
+      "title": "Page not found",
+      "heading": "This page doesn't exist.",
+      "body": "The link may be outdated, or the page may have moved.",
+      "cta": {
+        "href": "/",
+        "label": "Back to home"
+      }
+    }
+  }
+}

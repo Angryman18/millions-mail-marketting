@@ -193,3 +193,16 @@ export function IconReport(props: IconProps) {
     </IconBase>
   );
 }
+
+/** Icons addressable by name from content/site.json. */
+export const iconMap = {
+  server: IconServer,
+  gauge: IconGauge,
+  calendar: IconCalendar,
+  chart: IconChart,
+  layers: IconLayers,
+  shield: IconShield,
+  file: IconFile,
+  report: IconReport,
+  activity: IconActivity,
+} as const;

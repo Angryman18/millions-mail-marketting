@@ -1,10 +1,14 @@
 import type { MetadataRoute } from "next";
+import { content, siteUrl } from "@/lib/content";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const { contact, privacy, terms } = content.pages;
+  const lastModified = new Date();
+
   return [
-    { url: "/", lastModified: new Date() },
-    { url: "/contact", lastModified: new Date() },
-    { url: "/privacy", lastModified: new Date() },
-    { url: "/terms", lastModified: new Date() },
+    { url: `${siteUrl}/`, lastModified, changeFrequency: "weekly", priority: 1 },
+    { url: `${siteUrl}${contact.path}`, lastModified, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${siteUrl}${privacy.path}`, lastModified, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${siteUrl}${terms.path}`, lastModified, changeFrequency: "yearly", priority: 0.3 },
   ];
 }

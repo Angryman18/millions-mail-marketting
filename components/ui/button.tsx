@@ -11,6 +11,7 @@ const variants = {
 } as const;
 
 const sizes = {
+  sm: "h-9 px-4 text-sm",
   md: "h-11 px-5 text-sm",
   lg: "h-12 px-6 text-[0.9375rem]",
 } as const;

@@ -1,35 +1,30 @@
 import { Container } from "@/components/ui/container";
 import { Section, SectionHeading } from "@/components/ui/section";
-import { howItWorks } from "@/lib/constants";
+import { content } from "@/lib/content";
 
 export function HowItWorks() {
+  const { howItWorks } = content;
+
   return (
-    <Section id="how-it-works" tone="low">
+    <Section id="how-it-works" tone="low" labelledBy="how-title">
       <Container>
-        <div data-reveal>
+        <div className="reveal">
           <SectionHeading
-            eyebrow="How it works"
-            title="From SMTP to Campaign in Minutes."
+            id="how-title"
+            eyebrow={howItWorks.eyebrow}
+            title={howItWorks.title}
+            description={howItWorks.description}
           />
         </div>
 
-        <ol className="relative mt-12 grid gap-8 md:grid-cols-4 md:gap-6">
-          <div
-            className="pointer-events-none absolute top-4 bottom-4 left-4 w-px bg-outline-variant md:top-4 md:right-4 md:bottom-auto md:left-4 md:h-px md:w-auto"
-            aria-hidden="true"
-          />
-          {howItWorks.map((item, index) => (
-            <li
-              key={item.step}
-              className="relative pl-12 md:pl-0"
-              data-reveal
-              data-reveal-delay={index + 1}
-            >
-              <span className="absolute top-0 left-0 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-outline-variant bg-surface-container-low data text-xs font-semibold text-primary md:static md:mb-4">
-                {item.step}
+        <ol className="relative mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+          {howItWorks.steps.map((step, index) => (
+            <li key={step.title} className="reveal card relative p-6">
+              <span className="data inline-flex h-9 w-9 items-center justify-center rounded-full bg-primary text-sm font-semibold text-on-primary">
+                {String(index + 1).padStart(2, "0")}
               </span>
-              <h3 className="headline-md">{item.title}</h3>
-              <p className="body-md mt-2">{item.description}</p>
+              <h3 className="headline-md mt-5">{step.title}</h3>
+              <p className="body-md mt-2">{step.description}</p>
             </li>
           ))}
         </ol>

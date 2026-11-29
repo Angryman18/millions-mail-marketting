@@ -1,47 +1,39 @@
 import { Container } from "@/components/ui/container";
 import { IconCheck } from "@/components/ui/icons";
 import { Section, SectionHeading } from "@/components/ui/section";
-
-const notes = [
-  "Simple, predictable plans",
-  "Launch announcement",
-  "Pricing announcement",
-];
+import { content } from "@/lib/content";
 
 export function PricingComingSoon() {
+  const { pricing } = content;
+
   return (
-    <Section id="pricing">
+    <Section id="pricing" labelledBy="pricing-title">
       <Container>
-        <div data-reveal>
+        <div className="reveal">
           <SectionHeading
-            eyebrow="Pricing"
-            title="Pricing Is Coming Soon."
-            description="We're finalizing plans that keep the platform simple, predictable, and affordable. Details will be published when the product launches."
+            id="pricing-title"
+            eyebrow={pricing.eyebrow}
+            title={pricing.title}
+            description={pricing.description}
           />
         </div>
 
-        <div
-          className="card mx-auto mt-12 max-w-xl p-8 text-center shadow-[var(--elevation-2)]"
-          data-reveal
-          data-reveal-delay="2"
-        >
-          <p className="eyebrow justify-center">Early Access</p>
-          <h3 className="headline-md">The product is still being finished.</h3>
-          <p className="body-md mt-3">
-            No invented plans. No placeholder prices. Pricing will appear here
-            when it is ready.
-          </p>
-          <ul className="mx-auto mt-6 max-w-xs space-y-2 text-left">
-            {notes.map((note) => (
-              <li
-                key={note}
-                className="flex items-center gap-2 text-sm text-on-surface-variant"
-              >
-                <IconCheck className="h-4 w-4 text-primary" />
-                {note}
-              </li>
-            ))}
-          </ul>
+        <div className="reveal card mx-auto mt-12 max-w-2xl overflow-hidden shadow-[var(--elevation-2)]">
+          <div className="grid sm:grid-cols-[1.1fr_0.9fr]">
+            <div className="p-7 sm:p-8">
+              <p className="eyebrow no-rule">{pricing.card.eyebrow}</p>
+              <h3 className="headline-md">{pricing.card.title}</h3>
+              <p className="body-md mt-3">{pricing.card.body}</p>
+            </div>
+            <ul className="space-y-3 border-t border-outline-variant bg-surface-container-low p-7 sm:border-t-0 sm:border-l sm:p-8">
+              {pricing.card.points.map((point) => (
+                <li key={point} className="flex items-start gap-2.5 text-sm text-on-surface">
+                  <IconCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" strokeWidth={2} />
+                  {point}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </Container>
     </Section>
