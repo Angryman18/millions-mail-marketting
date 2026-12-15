@@ -21,9 +21,10 @@
       "drag and drop email builder"
     ],
     "ogImage": {
-      "alt": "Millions Mail — Send millions. Pay pennies.",
-      "headline": "Send millions. Pay pennies.",
-      "subline": "Email campaigns on Amazon SES at $0.10 per 1,000 emails. Up to 93% cheaper than Mailchimp.",
+      "alt": "Millions Mail — Stop paying hundreds of dollars for email campaigns.",
+      "headline": "Stop paying hundreds of dollars for email campaigns.",
+      "highlight": "hundreds of dollars",
+      "subline": "Send through your own SMTP at $0.10 per 1,000 emails, plus a flat $10 a month.",
       "footer": "Join the waitlist"
     }
   },

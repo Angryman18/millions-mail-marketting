@@ -38,7 +38,7 @@ export type SiteContent = {
     themeColor: string;
     category: string;
     keywords: string[];
-    ogImage: { alt: string; headline: string; subline: string; footer: string };
+    ogImage: { alt: string; headline: string; highlight: string; subline: string; footer: string };
   };
   nav: { links: Link[]; cta: Link; openLabel: string; closeLabel: string };
   notifyForm: NotifyFormCopy;
