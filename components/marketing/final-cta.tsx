@@ -1,28 +1,26 @@
-import { NotifyForm } from "@/components/marketing/notify-form";
-import { Container } from "@/components/ui/container";
+import { WaitlistForm } from "@/components/marketing/waitlist-form";
+import { Reveal } from "@/components/ui/reveal";
+import { home } from "@/content/home";
 import { content } from "@/lib/content";
 
 export function FinalCta() {
-  const { finalCta, notifyForm } = content;
-
   return (
-    <section aria-labelledby="cta-title" className="px-4 pb-16 sm:px-6 lg:px-10">
-      <div className="cta-surface relative isolate overflow-hidden rounded-[var(--radius-xl)]">
-        <div className="bg-grid-inverse pointer-events-none absolute inset-0 -z-10 opacity-70" aria-hidden="true" />
-        <Container className="py-16 text-center sm:py-20">
-          <h2 id="cta-title" className="headline-lg text-on-primary">
-            {finalCta.title}
+    <section className="dark bg-background text-foreground relative isolate overflow-hidden py-24 md:py-32">
+      <div className="bg-grid absolute inset-0 -z-10 opacity-60 [mask-image:radial-gradient(ellipse_60%_70%_at_50%_50%,#000_20%,transparent_75%)]" aria-hidden="true" />
+      <div className="glow absolute top-1/2 left-1/2 -z-10 size-[44rem] -translate-x-1/2 -translate-y-1/2 opacity-50" aria-hidden="true" />
+      <div className="container-site flex flex-col items-center text-center">
+        <Reveal>
+          <h2 className="heading-lg max-w-3xl">
+            {home.finalCta.title.split(" ").slice(0, -2).join(" ")}{" "}
+            <span className="text-shimmer">{home.finalCta.title.split(" ").slice(-2).join(" ")}</span>
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-[color-mix(in_srgb,var(--on-primary)_86%,transparent)]">
-            {finalCta.description}
-          </p>
-          <NotifyForm
-            copy={{ ...notifyForm, hint: finalCta.formHint }}
-            source="footer-cta"
-            inverse
-            className="mx-auto mt-8"
-          />
-        </Container>
+        </Reveal>
+        <Reveal delay={0.1}>
+          <p className="lead mx-auto mt-5 max-w-xl">{home.finalCta.description}</p>
+        </Reveal>
+        <Reveal delay={0.2} className="mt-10 flex w-full justify-center text-left">
+          <WaitlistForm copy={content.notifyForm} source="footer-cta" theme="dark" />
+        </Reveal>
       </div>
     </section>
   );

@@ -4,40 +4,40 @@ import { content } from "@/lib/content";
 
 export function Footer() {
   const { footer, site } = content;
-
   return (
-    <footer className="mt-auto border-t border-outline-variant bg-surface-container-low">
-      <div className="container-site py-14">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_repeat(3,minmax(0,0.7fr))]">
-          <div className="max-w-sm">
-            <Logo name={site.name} />
-            <p className="body-md mt-4">{footer.blurb}</p>
-          </div>
-
-          {footer.columns.map((column) => (
-            <nav key={column.title} aria-label={column.title}>
-              <p className="label-md text-on-surface">{column.title}</p>
-              <ul className="mt-4 space-y-2.5">
-                {column.links.map((link) => (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      className="text-sm text-on-surface-variant transition-colors hover:text-on-surface"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          ))}
+    <footer className="border-t bg-background">
+      <div className="container-site grid gap-12 py-16 md:grid-cols-[1.4fr_repeat(3,1fr)]">
+        <div>
+          <Logo name={site.name} />
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">{footer.blurb}</p>
+          <p className="mt-6 inline-flex items-center gap-2 font-mono text-[0.625rem] tracking-widest text-muted-foreground uppercase">
+            <span className="relative flex size-2">
+              <span className="absolute inline-flex size-full animate-ping-slow bg-primary" />
+              <span className="relative inline-flex size-2 bg-primary" />
+            </span>
+            {footer.status}
+          </p>
         </div>
+        {footer.columns.map((column) => (
+          <nav key={column.title} aria-label={column.title}>
+            <p className="font-mono text-[0.625rem] font-semibold tracking-widest text-muted-foreground uppercase">{column.title}</p>
+            <ul className="mt-4 space-y-3">
+              {column.links.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="text-sm transition-colors hover:text-primary">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
       </div>
-      <div className="border-t border-outline-variant">
-        <div className="container-site flex flex-col gap-2 py-5 text-sm text-on-surface-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>{footer.copyright.replace("{year}", String(new Date().getFullYear()))}</p>
-          <p>{footer.status}</p>
-        </div>
+      <div className="border-t">
+        <p className="container-site py-6 text-xs text-muted-foreground">
+          {footer.copyright.replace("{year}", String(new Date().getFullYear()))} Mailchimp, beehiiv, Sendy and Amazon SES
+          are trademarks of their respective owners.
+        </p>
       </div>
     </footer>
   );

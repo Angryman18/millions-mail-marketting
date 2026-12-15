@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { Button } from "@/components/ui/button";
-import { Container } from "@/components/ui/container";
+import { ButtonLink } from "@/components/ui/button";
 import { content } from "@/lib/content";
 
 const page = content.pages.notFound;
@@ -12,15 +11,16 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main id="main" className="section">
-      <Container className="max-w-2xl text-center">
-        <p className="data text-sm font-semibold text-primary">404</p>
-        <h1 className="headline-lg mt-3">{page.heading}</h1>
-        <p className="body-lg mt-4">{page.body}</p>
-        <div className="mt-8">
-          <Button href={page.cta.href}>{page.cta.label}</Button>
-        </div>
-      </Container>
+    <main id="main" className="section relative isolate flex-1">
+      <div className="bg-grid absolute inset-0 -z-10" aria-hidden="true" />
+      <div className="container-site max-w-2xl text-center">
+        <p className="text-shimmer font-mono text-7xl font-semibold tracking-tighter">404</p>
+        <h1 className="heading-lg mt-6">{page.heading}</h1>
+        <p className="lead mt-4">{page.body}</p>
+        <ButtonLink href={page.cta.href} className="mt-8">
+          {page.cta.label}
+        </ButtonLink>
+      </div>
     </main>
   );
 }

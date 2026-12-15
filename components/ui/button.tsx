@@ -1,74 +1,47 @@
+import { cva, type VariantProps } from "class-variance-authority";
 import Link from "next/link";
+import type * as React from "react";
 import { cn } from "@/lib/utils";
 
-const variants = {
-  primary:
-    "bg-primary text-on-primary hover:bg-primary-container shadow-[0_1px_0_color-mix(in_srgb,var(--on-primary)_12%,transparent)_inset]",
-  secondary:
-    "bg-surface-container-lowest text-primary border border-outline-variant hover:border-[color-mix(in_srgb,var(--primary)_32%,var(--outline-variant))] hover:bg-surface-container-low",
-  ghost:
-    "bg-transparent text-on-surface hover:bg-surface-container",
-} as const;
+export const buttonVariants = cva(
+  "group/button relative inline-flex shrink-0 items-center justify-center gap-2 overflow-hidden rounded-none border border-transparent font-mono text-xs font-semibold tracking-widest whitespace-nowrap uppercase transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/40 active:translate-y-px disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5",
+  {
+    variants: {
+      variant: {
+        default: "bg-primary text-primary-foreground hover:bg-primary/85",
+        dark: "bg-foreground text-background hover:bg-foreground/85",
+        outline: "border-border bg-background/60 backdrop-blur hover:bg-muted hover:text-foreground",
+        ghost: "hover:bg-muted hover:text-foreground",
+        link: "text-primary underline-offset-4 hover:underline",
+      },
+      size: {
+        default: "h-10 px-6",
+        sm: "h-9 px-4",
+        lg: "h-12 px-8",
+        icon: "size-10",
+      },
+    },
+    defaultVariants: { variant: "default", size: "default" },
+  },
+);
 
-const sizes = {
-  sm: "h-9 px-4 text-sm",
-  md: "h-11 px-5 text-sm",
-  lg: "h-12 px-6 text-[0.9375rem]",
-} as const;
+type Variants = VariantProps<typeof buttonVariants>;
 
-type Variant = keyof typeof variants;
-type Size = keyof typeof sizes;
+export function Button({
+  className,
+  variant,
+  size,
+  ...props
+}: React.ComponentProps<"button"> & Variants) {
+  return <button data-slot="button" className={cn(buttonVariants({ variant, size }), className)} {...props} />;
+}
 
-type Common = {
-  children: React.ReactNode;
-  className?: string;
-  variant?: Variant;
-  size?: Size;
-};
-
-type ButtonAsButton = Common & {
-  href?: undefined;
-  type?: "button" | "submit";
-  disabled?: boolean;
-};
-
-type ButtonAsLink = Common & {
-  href: string;
-};
-
-export function Button(props: ButtonAsButton | ButtonAsLink) {
-  const {
-    children,
-    className,
-    variant = "primary",
-    size = "md",
-  } = props;
-
-  const classes = cn(
-    "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-[background-color,border-color,box-shadow,transform] duration-200 ease-out",
-    "disabled:pointer-events-none disabled:opacity-55",
-    variants[variant],
-    sizes[size],
-    className,
-  );
-
-  if ("href" in props && props.href) {
-    return (
-      <Link href={props.href} className={classes}>
-        {children}
-      </Link>
-    );
-  }
-
-  const buttonProps = props as ButtonAsButton;
-
-  return (
-    <button
-      type={buttonProps.type ?? "button"}
-      disabled={buttonProps.disabled}
-      className={classes}
-    >
-      {children}
-    </button>
-  );
+export function ButtonLink({
+  className,
+  variant,
+  size,
+  href,
+  ...props
+}: React.ComponentProps<typeof Link> & Variants) {
+  return <Link href={href} className={cn(buttonVariants({ variant, size }), className)} {...props} />;
 }

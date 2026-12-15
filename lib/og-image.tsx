@@ -1,6 +1,10 @@
 import "server-only";
 import { ImageResponse } from "next/og";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { content } from "@/lib/content";
+
+const logoDataUri = `data:image/png;base64,${readFileSync(join(process.cwd(), "app/icon.png")).toString("base64")}`;
 
 export const ogSize = { width: 1200, height: 630 };
 
@@ -17,28 +21,13 @@ export function renderOgImage() {
         justifyContent: "space-between",
         padding: 72,
         background:
-          "radial-gradient(circle at 88% 8%, #d6e3ff 0%, rgba(214,227,255,0) 55%), #f9f9ff",
+          "radial-gradient(circle at 88% 8%, #ccfbf1 0%, rgba(204,251,241,0) 55%), #ffffff",
       }}
     >
       <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-        <div
-          style={{
-            width: 52,
-            height: 52,
-            background: "#00327d",
-            borderRadius: 12,
-            display: "flex",
-            alignItems: "flex-end",
-            justifyContent: "center",
-            paddingBottom: 12,
-            gap: 4,
-          }}
-        >
-          <div style={{ width: 6, height: 12, background: "white" }} />
-          <div style={{ width: 6, height: 20, background: "white" }} />
-          <div style={{ width: 6, height: 26, background: "white" }} />
-        </div>
-        <div style={{ fontSize: 30, fontWeight: 700, color: "#111c2d", letterSpacing: -1 }}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- rendered by ImageResponse, not the browser */}
+        <img src={logoDataUri} width={52} height={52} alt="" />
+        <div style={{ fontSize: 30, fontWeight: 700, color: "#0a0a0a", letterSpacing: -1 }}>
           {site.name}
         </div>
       </div>
@@ -47,7 +36,7 @@ export function renderOgImage() {
           style={{
             fontSize: 72,
             fontWeight: 700,
-            color: "#111c2d",
+            color: "#0a0a0a",
             letterSpacing: -3,
             lineHeight: 1.04,
             maxWidth: 920,
@@ -55,13 +44,13 @@ export function renderOgImage() {
         >
           {site.ogImage.headline}
         </div>
-        <div style={{ fontSize: 28, color: "#434653", maxWidth: 820, lineHeight: 1.4 }}>
+        <div style={{ fontSize: 28, color: "#525252", maxWidth: 820, lineHeight: 1.4 }}>
           {site.ogImage.subline}
         </div>
       </div>
       <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-        <div style={{ width: 10, height: 10, borderRadius: 999, background: "#0f6b4a" }} />
-        <div style={{ fontSize: 22, color: "#00327d", fontWeight: 600 }}>{site.ogImage.footer}</div>
+        <div style={{ width: 10, height: 10, borderRadius: 0, background: "#14b8a6" }} />
+        <div style={{ fontSize: 22, color: "#0f766e", fontWeight: 600 }}>{site.ogImage.footer}</div>
       </div>
     </div>,
     { ...ogSize },

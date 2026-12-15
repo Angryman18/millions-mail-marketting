@@ -1,5 +1,6 @@
 import "server-only";
 import type { Metadata } from "next";
+import { home } from "@/content/home";
 import { content, siteUrl } from "@/lib/content";
 
 const { site } = content;
@@ -62,11 +63,11 @@ export function homeJsonLd() {
         applicationCategory: site.category,
         operatingSystem: "Web",
         publisher: { "@id": orgId },
-        featureList: content.features.items.map((f) => f.title),
+        featureList: home.steps.items.map((step) => step.title),
       },
       {
         "@type": "FAQPage",
-        mainEntity: content.faq.items.map((item) => ({
+        mainEntity: home.faq.items.map((item) => ({
           "@type": "Question",
           name: item.question,
           acceptedAnswer: { "@type": "Answer", text: item.answer },

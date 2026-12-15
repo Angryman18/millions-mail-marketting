@@ -1,40 +1,69 @@
-import { Container } from "@/components/ui/container";
-import { IconChevronDown } from "@/components/ui/icons";
-import { Section, SectionHeading } from "@/components/ui/section";
-import { content } from "@/lib/content";
+"use client";
 
-/** Native <details> accordion: zero JS, answers stay in the HTML for crawlers. */
-export function Faq() {
-  const { faq } = content;
+import { Plus } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import { useId, useState } from "react";
+import { SectionHeading } from "@/components/marketing/section-heading";
+import { Reveal } from "@/components/ui/reveal";
+import { home } from "@/content/home";
+import { cn } from "@/lib/utils";
 
+function FaqItem({ question, answer }: { question: string; answer: string }) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
   return (
-    <Section id="faq" labelledBy="faq-title">
-      <Container>
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
-          <div className="reveal">
-            <SectionHeading
-              id="faq-title"
-              align="left"
-              eyebrow={faq.eyebrow}
-              title={faq.title}
-              description={faq.description}
-            />
-          </div>
-          <div className="reveal divide-y divide-outline-variant border-y border-outline-variant">
-            {faq.items.map((item, index) => (
-              <details key={item.question} className="faq-item group" open={index === 0} name="faq">
-                <summary className="flex items-center justify-between gap-4 py-5">
-                  <h3 className="font-display text-[1.0625rem] font-semibold tracking-[-0.02em] text-on-surface">
-                    {item.question}
-                  </h3>
-                  <IconChevronDown className="faq-chevron h-5 w-5 shrink-0 text-on-surface-variant transition-[rotate] duration-200" />
-                </summary>
-                <p className="body-md max-w-2xl pb-5">{item.answer}</p>
-              </details>
+    <div className="border-b">
+      <h3>
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={id}
+          onClick={() => setOpen((value) => !value)}
+          className={cn(
+            "flex w-full items-center justify-between gap-6 py-5 text-left font-medium transition-colors select-none hover:text-primary",
+            open && "text-primary",
+          )}
+        >
+          {question}
+          <Plus
+            className={cn("size-4 shrink-0 text-primary transition-transform duration-300", open && "rotate-45")}
+            aria-hidden="true"
+          />
+        </button>
+      </h3>
+      <AnimatePresence initial={false}>
+        {open ? (
+          <motion.div
+            id={id}
+            role="region"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            className="overflow-hidden"
+          >
+            <p className="pb-6 text-sm leading-relaxed text-muted-foreground">{answer}</p>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+export function Faq() {
+  const { faq } = home;
+  return (
+    <section id="faq" className="section">
+      <div className="container-site grid gap-12 lg:grid-cols-[1fr_1.6fr]">
+        <SectionHeading kicker={faq.kicker} title={faq.title} className="select-none" />
+        <Reveal>
+          <div className="border-t">
+            {faq.items.map((item) => (
+              <FaqItem key={item.question} {...item} />
             ))}
           </div>
-        </div>
-      </Container>
-    </Section>
+        </Reveal>
+      </div>
+    </section>
   );
 }
