@@ -71,16 +71,16 @@ export function Compare() {
           </Reveal>
 
           <Reveal delay={0.15}>
-            <div className="beam flex h-full flex-col justify-between gap-8 p-6 ring-1 ring-white/10 md:p-8">
+            <div className="beam flex h-full flex-col justify-between gap-8 px-3 py-6 ring-1 ring-white/10 md:p-8">
               <div>
                 <p className="mb-4 font-mono text-[0.625rem] tracking-widest text-muted-foreground uppercase">Per year · same 200K emails / month</p>
                 <dl className="grid gap-3">
-                  <div className="grid grid-cols-3 gap-px bg-white/10">
+                  <div className="flex gap-px bg-white/10">
                     {competitors
                       .filter((item) => !item.us)
                       .map((item) => (
-                        <div key={item.name} className="bg-card p-3 md:p-4">
-                          <dt className="flex items-center gap-1.5 text-xs font-medium text-foreground/80">
+                        <div key={item.name} className="min-w-0 flex-1 basis-0 bg-card px-1.5 py-3 md:p-4">
+                          <dt className="flex items-center gap-1 text-xs font-medium text-foreground/80 md:gap-1.5">
                             <BrandLogo src={item.logo} className="size-4" /> {item.name}
                           </dt>
                           <dd className="mt-2 text-xl font-semibold tracking-tight md:text-2xl">

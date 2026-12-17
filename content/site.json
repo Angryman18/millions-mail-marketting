@@ -116,11 +116,15 @@
         "links": [
           {
             "href": "/privacy",
-            "label": "Privacy"
+            "label": "Privacy Policy"
           },
           {
             "href": "/terms",
-            "label": "Terms"
+            "label": "Terms & Conditions"
+          },
+          {
+            "href": "/refund-policy",
+            "label": "Refunds & Cancellation"
           }
         ]
       }
@@ -147,7 +151,7 @@
       "title": "Privacy Policy",
       "description": "How the Millions Mail website handles waitlist sign-ups and visitor information.",
       "eyebrow": "Legal",
-      "heading": "Privacy",
+      "heading": "Privacy Policy",
       "updated": "Last updated: November 2026",
       "sections": [
         {
@@ -183,10 +187,10 @@
     },
     "terms": {
       "path": "/terms",
-      "title": "Terms of Use",
+      "title": "Terms & Conditions",
       "description": "Terms of use for the Millions Mail marketing website.",
       "eyebrow": "Legal",
-      "heading": "Terms",
+      "heading": "Terms & Conditions",
       "updated": "Last updated: November 2026",
       "sections": [
         {
@@ -216,6 +220,47 @@
           "heading": "Contact",
           "paragraphs": [
             "Questions about these terms can be sent through the contact page."
+          ]
+        }
+      ]
+    },
+    "refunds": {
+      "path": "/refund-policy",
+      "title": "Refund & Cancellation Policy",
+      "description": "Millions Mail subscriptions are non-refundable and can be cancelled at any time with no cancellation fee.",
+      "eyebrow": "Legal",
+      "heading": "Refund & Cancellation Policy",
+      "updated": "Last updated: December 2026",
+      "sections": [
+        {
+          "paragraphs": [
+            "This policy explains how refunds and cancellations work for paid Millions Mail subscriptions. By purchasing a subscription, you agree to the terms below."
+          ]
+        },
+        {
+          "heading": "Refunds",
+          "paragraphs": [
+            "All subscription payments are final. Once a subscription has been purchased, we do not offer refunds or credits, in full or in part, including for unused time in a billing period, unused features, or downgrades to a lower plan.",
+            "We offer a Free plan so you can try Millions Mail with a real SMTP server before you upgrade. We recommend using it to make sure the product fits your needs before buying a paid plan."
+          ]
+        },
+        {
+          "heading": "Cancellation",
+          "paragraphs": [
+            "You can cancel your subscription at any time, for any reason. There are no cancellation fees, penalties or long-term commitments.",
+            "When you cancel, your subscription will not renew and you will not be charged again. You keep access to your paid plan until the end of the billing period you have already paid for, after which your account moves to the Free plan."
+          ]
+        },
+        {
+          "heading": "Email sending costs",
+          "paragraphs": [
+            "Emails are sent through your own SMTP provider (such as Amazon SES) and billed by that provider directly. Those charges are outside our control and are not covered by this policy."
+          ]
+        },
+        {
+          "heading": "Contact",
+          "paragraphs": [
+            "If you have any questions about refunds, cancellations or billing, email us at admin@millions-mail.com and we'll be happy to help."
           ]
         }
       ]

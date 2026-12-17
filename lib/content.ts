@@ -52,6 +52,7 @@ export type SiteContent = {
     contact: PageMeta & { eyebrow: string; heading: string; body: string; email: string; cta: Link };
     privacy: PageMeta & { eyebrow: string; heading: string; updated: string; sections: LegalSection[] };
     terms: PageMeta & { eyebrow: string; heading: string; updated: string; sections: LegalSection[] };
+    refunds: PageMeta & { eyebrow: string; heading: string; updated: string; sections: LegalSection[] };
     notFound: { title: string; heading: string; body: string; cta: Link };
   };
 };

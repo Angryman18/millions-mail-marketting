@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Check } from "lucide-react";
 import { SectionHeading } from "@/components/marketing/section-heading";
 import { Badge } from "@/components/ui/badge";
@@ -29,7 +30,7 @@ export function Pricing() {
                   </div>
                   <p className="mt-6 flex items-baseline gap-1">
                     <span className="text-5xl font-semibold tracking-tighter">${plan.price}</span>
-                    <span className="text-sm text-muted-foreground">/month</span>
+                    <span className="text-sm text-muted-foreground">/month{plan.price > 0 ? "*" : ""}</span>
                   </p>
                   <p className="mt-1 text-xs text-muted-foreground">+ sending at your provider&apos;s price</p>
                   <p className="mt-5 text-sm text-muted-foreground">{plan.blurb}</p>
@@ -49,6 +50,19 @@ export function Pricing() {
             );
           })}
         </div>
+
+        <p className="mx-auto mt-10 max-w-2xl text-center text-xs leading-relaxed text-muted-foreground">
+          * Subscriptions are non-refundable once purchased. You can cancel anytime with no cancellation fee, and you
+          won&apos;t be charged again. See our{" "}
+          <Link href="/refund-policy" className="underline underline-offset-4 transition-colors hover:text-primary">
+            Refund &amp; Cancellation Policy
+          </Link>{" "}
+          or email{" "}
+          <a href="mailto:admin@millions-mail.com" className="underline underline-offset-4 transition-colors hover:text-primary">
+            admin@millions-mail.com
+          </a>
+          .
+        </p>
       </div>
     </section>
   );
