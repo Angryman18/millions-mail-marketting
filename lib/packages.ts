@@ -33,13 +33,12 @@ function count(value: number, singular: string, plural = `${singular}s`) {
 }
 
 function storage(mb: number) {
-  if (mb < 0) return "unlimited media";
-  return mb >= 1000 ? `${number.format(mb / 1000)} GB media` : `${number.format(mb)} MB media`;
+  if (mb < 0) return "Unlimited storage";
+  return mb >= 1000 ? `${number.format(mb / 1000)} GB storage` : `${number.format(mb)} MB storage`;
 }
 
 function toPlan(pkg: ApiPackage): PricingPlan {
   const copy = planCopy[pkg.code];
-  const servers = count(pkg.smtp_server_limit, "mail server");
   return {
     code: pkg.code,
     name: pkg.package_name,
@@ -47,11 +46,16 @@ function toPlan(pkg: ApiPackage): PricingPlan {
     blurb: copy?.blurb ?? "",
     featured: copy?.featured ?? false,
     points: [
-      pkg.monthly_send_limit < 0 ? "Unlimited emails" : `${number.format(pkg.monthly_send_limit)} emails / month`,
       count(pkg.contact_limit, "contact"),
-      pkg.concurrent_campaign === 1 ? servers : `${servers} · ${count(pkg.concurrent_campaign, "campaign")} at once`,
-      `${count(pkg.template_limit, "template")} · ${storage(pkg.storage)}`,
-      pkg.report_retention_days < 0 ? "Unlimited report history" : `${pkg.report_retention_days}-day reports`,
+      pkg.monthly_send_limit < 0 ? "Unlimited emails" : `${number.format(pkg.monthly_send_limit)} emails / month`,
+      storage(pkg.storage),
+      count(pkg.smtp_server_limit, "SMTP server"),
+      count(pkg.concurrent_campaign, "concurrent campaign"),
+      count(pkg.template_limit, "template"),
+      pkg.report_retention_days < 0
+        ? "Unlimited report retention"
+        : `${count(pkg.report_retention_days, "day")} report retention`,
+      "Scheduled campaigns",
     ],
   };
 }
