@@ -830,21 +830,21 @@ export function Features() {
                       />
                       <span className="flex-1">
                         <span className="block text-[0.9375rem] font-semibold tracking-tight lg:text-lg">{feature.title}</span>
-                        <AnimatePresence initial={false}>
-                          {selected ? (
-                            <motion.span
-                              initial={{ height: 0, opacity: 0 }}
-                              animate={{ height: "auto", opacity: 1 }}
-                              exit={{ height: 0, opacity: 0 }}
-                              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                              className="block overflow-hidden"
-                            >
-                              <span className="block pt-1.5 text-sm leading-relaxed text-muted-foreground lg:pt-2 lg:text-[0.9375rem]">
-                                {feature.body}
-                              </span>
-                            </motion.span>
-                          ) : null}
-                        </AnimatePresence>
+                        {/* CSS grid-rows instead of motion's height "auto": measuring "auto" calls window.scrollTo,
+                            which cancels any smooth scroll passing through (e.g. a navbar link to #pricing). */}
+                        <span
+                          aria-hidden={!selected}
+                          className={cn(
+                            "grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
+                            selected ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+                          )}
+                        >
+                          <span className="block overflow-hidden">
+                            <span className="block pt-1.5 text-sm leading-relaxed text-muted-foreground lg:pt-2 lg:text-[0.9375rem]">
+                              {feature.body}
+                            </span>
+                          </span>
+                        </span>
                       </span>
                       {selected ? (
                         <span aria-hidden="true" className="absolute inset-x-0 -top-px hidden h-px bg-primary/20 lg:block">

@@ -66,6 +66,21 @@ function useOverDarkSection(pathname: string) {
   return overDark;
 }
 
+/**
+ * Same-page "/#section" links on the homepage: scroll there ourselves. Next's Link does nothing
+ * when the URL already ends in that hash (click Pricing, scroll up, click Pricing again).
+ * Runs a frame later so it starts after anything the click re-renders (the mobile menu closing),
+ * which could otherwise cancel the smooth scroll.
+ */
+function scrollToSection(event: React.MouseEvent<HTMLAnchorElement>, href: string, pathname: string) {
+  if (pathname !== "/" || !href.startsWith("/#") || event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+  const id = href.slice(2);
+  if (!document.getElementById(id)) return;
+  event.preventDefault();
+  if (window.location.hash !== `#${id}`) window.history.pushState(null, "", `#${id}`);
+  requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }));
+}
+
 export function Navbar({ name, nav }: { name: string; nav: SiteContent["nav"] }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -98,6 +113,7 @@ export function Navbar({ name, nav }: { name: string; nav: SiteContent["nav"] })
                 <li key={link.href}>
                   <Link
                     href={link.href}
+                    onClick={(event) => scrollToSection(event, link.href, pathname)}
                     onPointerEnter={() => setHovered(link.href)}
                     aria-current={active === link.href ? "true" : undefined}
                     className={cn(
@@ -149,9 +165,11 @@ export function Navbar({ name, nav }: { name: string; nav: SiteContent["nav"] })
           <motion.nav
             id="mobile-nav"
             aria-label="Mobile"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
+            // Not height "auto": measuring it calls window.scrollTo, which cancels the smooth scroll a link starts.
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2 }}
             className="overflow-hidden border-b bg-background md:hidden"
           >
             <ul className="container-site flex flex-col py-3">
@@ -159,7 +177,10 @@ export function Navbar({ name, nav }: { name: string; nav: SiteContent["nav"] })
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    onClick={() => setOpen(false)}
+                    onClick={(event) => {
+                      setOpen(false);
+                      scrollToSection(event, link.href, pathname);
+                    }}
                     className="block border-b border-border/60 py-3 text-sm font-medium"
                   >
                     {link.label}
