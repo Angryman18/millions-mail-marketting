@@ -58,6 +58,31 @@ export const plans = [
   },
 ] as const;
 
+/**
+ * Marketing copy for plans fetched from the API (GET /public/packages), keyed by package code.
+ * Limits and prices come from the API; a package with no entry here still shows, without a blurb.
+ */
+export const planCopy: Record<string, { blurb: string; featured?: boolean }> = {
+  free: { blurb: "Kick the tyres with a real SMTP server." },
+  pro: { blurb: "For newsletters and growing lists.", featured: true },
+  pro_max: { blurb: "For serious senders and agencies." },
+};
+
+/** The contact-us tier shown after the API plans. */
+export const enterprisePlan = {
+  name: "Enterprise",
+  price: "Custom",
+  blurb: "For high-volume senders who need more than Pro Max.",
+  points: [
+    "Custom contact & sending limits",
+    "Unlimited mail servers & campaigns",
+    "Longer report retention",
+    "Priority support",
+    "Invoiced billing",
+  ],
+  cta: { label: "Contact us", href: "/contact" },
+};
+
 /** Reference scenario used by the comparison table and bars. */
 export const scenario = {
   contacts: 50_000,
