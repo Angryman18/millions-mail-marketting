@@ -17,6 +17,25 @@ export function Footer() {
             </span>
             {footer.status}
           </p>
+          <div className="mt-6">
+            <a
+              href="https://www.codehype.ai/product/millions-mail?utm_source=codehype_badge"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element -- externally hosted SVG badge */}
+              <img
+                src="https://www.codehype.ai/badges/millions-mail.svg?variant=find-us&v=20"
+                alt="Featured on CodeHype"
+                width={180}
+                height={65}
+                loading="lazy"
+                decoding="async"
+                className="h-auto max-h-[65px] w-full max-w-[180px]"
+              />
+            </a>
+          </div>
         </div>
         {footer.columns.map((column) => (
           <nav key={column.title} aria-label={column.title}>
