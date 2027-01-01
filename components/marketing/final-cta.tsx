@@ -1,7 +1,7 @@
-import { WaitlistForm } from "@/components/marketing/waitlist-form";
+import { ArrowRight } from "lucide-react";
+import { ButtonLink } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
-import { home } from "@/content/home";
-import { content } from "@/lib/content";
+import { appUrl, home } from "@/content/home";
 
 export function FinalCta() {
   return (
@@ -19,7 +19,9 @@ export function FinalCta() {
           <p className="lead mx-auto mt-5 max-w-xl">{home.finalCta.description}</p>
         </Reveal>
         <Reveal delay={0.2} className="mt-10 flex w-full justify-center text-left">
-          <WaitlistForm copy={content.notifyForm} source="footer-cta" theme="dark" />
+          <ButtonLink href={appUrl} size="lg">
+            Start free <ArrowRight />
+          </ButtonLink>
         </Reveal>
       </div>
     </section>

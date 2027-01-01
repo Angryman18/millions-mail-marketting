@@ -1,12 +1,11 @@
-import { Sparkles } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 import { HeroBackdrop } from "@/components/marketing/hero-backdrop";
 import { LiveCampaign } from "@/components/marketing/live-campaign";
-import { WaitlistForm } from "@/components/marketing/waitlist-form";
 import { Badge } from "@/components/ui/badge";
+import { ButtonLink } from "@/components/ui/button";
 import { BrandLogo } from "@/components/ui/brand-logo";
 import { Reveal } from "@/components/ui/reveal";
-import { competitors, home, scenario } from "@/content/home";
-import { content } from "@/lib/content";
+import { appUrl, competitors, home, scenario } from "@/content/home";
 import { compact, usd } from "@/lib/utils";
 
 const rivals = competitors.filter((item) => !item.us && !item.oneTime);
@@ -15,7 +14,7 @@ const ours = competitors.find((item) => item.us)!;
 export function Hero() {
   const { hero } = home;
   return (
-    <section id="waitlist" className="relative isolate overflow-hidden pt-14 pb-24 md:pt-20 md:pb-32">
+    <section id="hero" className="relative isolate overflow-hidden pt-14 pb-24 md:pt-20 md:pb-32">
       <HeroBackdrop />
       <div className="glow absolute -top-40 left-1/2 -z-10 size-[42rem] -translate-x-1/2 opacity-60" aria-hidden="true" />
 
@@ -44,7 +43,15 @@ export function Hero() {
             </p>
           </Reveal>
           <Reveal delay={0.24} className="mt-8">
-            <WaitlistForm copy={content.notifyForm} source="hero" />
+            <div className="flex flex-wrap items-center gap-3">
+              <ButtonLink href={appUrl} size="lg">
+                Start free <ArrowRight />
+              </ButtonLink>
+              <ButtonLink href="/#pricing" variant="outline" size="lg">
+                See pricing
+              </ButtonLink>
+            </div>
+            <p className="mt-3 text-xs text-muted-foreground">No credit card required · 5,000 emails a month free</p>
           </Reveal>
           <Reveal delay={0.32}>
             <div className="mt-10 max-w-xl border-t pt-6">

@@ -4,7 +4,7 @@ import { SectionHeading } from "@/components/marketing/section-heading";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
-import { enterprisePlan, home } from "@/content/home";
+import { appUrl, enterprisePlan, home } from "@/content/home";
 import { getPricingPlans } from "@/lib/packages";
 import { cn } from "@/lib/utils";
 
@@ -45,8 +45,8 @@ export async function Pricing() {
                       </li>
                     ))}
                   </ul>
-                  <ButtonLink href="/#waitlist" variant={featured ? "default" : "outline"} className="mt-8 w-full">
-                    Join waitlist
+                  <ButtonLink href={appUrl} variant={featured ? "default" : "outline"} className="mt-8 w-full">
+                    Get started
                   </ButtonLink>
                 </article>
               </Reveal>

@@ -2,27 +2,11 @@ import "server-only";
 import raw from "@/content/site.json";
 
 /**
- * Typed access to `content/site.json`: site metadata, navigation, the waitlist
- * form, footer and legal pages. Homepage marketing copy lives in `content/home.ts`.
+ * Typed access to `content/site.json`: site metadata, navigation,
+ * footer and legal pages. Homepage marketing copy lives in `content/home.ts`.
  */
 
 export type Link = { href: string; label: string };
-
-export type NotifyFormCopy = {
-  label: string;
-  placeholder: string;
-  submit: string;
-  invalidEmail: string;
-  dialog: {
-    title: string;
-    body: string;
-    loading: string;
-    pending: string;
-    loadError: string;
-    close: string;
-  };
-  success: { title: string; titleExisting: string; body: string; done: string };
-};
 
 type LegalSection = { heading?: string; paragraphs: string[] };
 type PageMeta = { path: string; title: string; description: string };
@@ -41,7 +25,6 @@ export type SiteContent = {
     ogImage: { alt: string; headline: string; highlight: string; subline: string; footer: string };
   };
   nav: { links: Link[]; cta: Link; openLabel: string; closeLabel: string };
-  notifyForm: NotifyFormCopy;
   footer: {
     blurb: string;
     columns: { title: string; links: Link[] }[];

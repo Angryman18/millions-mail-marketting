@@ -20,14 +20,14 @@ function useActiveSection(hrefs: string[], pathname: string) {
   const key = hrefs.join(",");
 
   useEffect(() => {
-    const sections = ["waitlist", ...key.split(",").map((href) => href.replace("/#", ""))]
+    const sections = ["hero", ...key.split(",").map((href) => href.replace("/#", ""))]
       .map((id) => document.getElementById(id))
       .filter((section): section is HTMLElement => section !== null);
 
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries.find((entry) => entry.isIntersecting);
-        if (visible) setActive(visible.target.id === "waitlist" ? null : `/#${visible.target.id}`);
+        if (visible) setActive(visible.target.id === "hero" ? null : `/#${visible.target.id}`);
       },
       { rootMargin: "-45% 0px -50% 0px" },
     );
@@ -138,7 +138,7 @@ export function Navbar({ name, nav }: { name: string; nav: SiteContent["nav"] })
         </nav>
 
         <div className="flex items-center gap-2">
-          <ButtonLink href={nav.cta.href} size="sm" className="hidden sm:inline-flex">
+          <ButtonLink href={nav.cta.href} variant="outline" size="sm" className="hidden sm:inline-flex">
             {nav.cta.label}
           </ButtonLink>
           <button
@@ -188,7 +188,7 @@ export function Navbar({ name, nav }: { name: string; nav: SiteContent["nav"] })
                 </li>
               ))}
               <li className="pt-4">
-                <ButtonLink href={nav.cta.href} onClick={() => setOpen(false)} className="w-full">
+                <ButtonLink href={nav.cta.href} variant="outline" onClick={() => setOpen(false)} className="w-full">
                   {nav.cta.label}
                 </ButtonLink>
               </li>

@@ -25,7 +25,7 @@
       "headline": "Stop paying hundreds of dollars for email campaigns.",
       "highlight": "hundreds of dollars",
       "subline": "Send through your own SMTP at $0.10 per 1,000 emails, plus a flat $10 a month.",
-      "footer": "Join the waitlist"
+      "footer": "Start free at app.millions-mail.com"
     }
   },
   "nav": {
@@ -52,31 +52,11 @@
       }
     ],
     "cta": {
-      "href": "/#waitlist",
-      "label": "Join waitlist"
+      "href": "https://app.millions-mail.com",
+      "label": "Sign in"
     },
     "openLabel": "Open menu",
     "closeLabel": "Close menu"
-  },
-  "notifyForm": {
-    "label": "Email address",
-    "placeholder": "you@company.com",
-    "submit": "Get early access",
-    "invalidEmail": "Please enter a valid email address.",
-    "dialog": {
-      "title": "Quick check",
-      "body": "Confirm you're not a robot to get launch updates at",
-      "loading": "Loading verification…",
-      "pending": "Adding you to the list…",
-      "loadError": "Couldn't load verification. Please retry.",
-      "close": "Close"
-    },
-    "success": {
-      "title": "You're on the list!",
-      "titleExisting": "You're already on the list",
-      "body": "We'll email you as soon as we launch.",
-      "done": "Done"
-    }
   },
   "footer": {
     "blurb": "Email campaigns on the sending infrastructure you control, at the price AWS charges.",
@@ -130,7 +110,7 @@
       }
     ],
     "copyright": "© {year} Millions Mail. All rights reserved.",
-    "status": "Private beta · coming soon"
+    "status": "Now live"
   },
   "pages": {
     "contact": {
@@ -139,48 +119,36 @@
       "description": "How to reach the Millions Mail team. Email admin@millions-mail.com.",
       "eyebrow": "Company",
       "heading": "Contact",
-      "body": "Questions about pricing, SMTP setup or early access? Email us and we'll get back to you. Want to know when we launch? Join the waitlist.",
+      "body": "Questions about pricing, SMTP setup or your account? Email us and we'll get back to you. Ready to send? Start free in the app.",
       "email": "admin@millions-mail.com",
       "cta": {
-        "href": "/#waitlist",
-        "label": "Join the waitlist"
+        "href": "https://app.millions-mail.com",
+        "label": "Start free"
       }
     },
     "privacy": {
       "path": "/privacy",
       "title": "Privacy Policy",
-      "description": "How the Millions Mail website handles waitlist sign-ups and visitor information.",
+      "description": "How Millions Mail handles visitor information.",
       "eyebrow": "Legal",
       "heading": "Privacy Policy",
       "updated": "Last updated: November 2026",
       "sections": [
         {
           "paragraphs": [
-            "Millions Mail is in a coming-soon stage. This page describes what this marketing website collects today. A complete privacy policy will be published before the product launches."
+            "This page describes what this marketing website collects. TODO-REVIEW: extend with how the Millions Mail app handles account, payment and campaign data."
           ]
         },
         {
           "heading": "What we collect",
           "paragraphs": [
-            "If you join the waitlist, we store the email address you submit, the time you signed up, and your browser's user-agent string. We do not create accounts or collect payment details on this website."
-          ]
-        },
-        {
-          "heading": "Bot protection",
-          "paragraphs": [
-            "Waitlist sign-ups are protected by Cloudflare Turnstile, which processes technical signals such as your IP address to tell people from automated traffic. The Turnstile script loads only once you start using the sign-up form."
-          ]
-        },
-        {
-          "heading": "How we use it",
-          "paragraphs": [
-            "We use waitlist emails only to tell you about the launch and early access. We will not sell your information."
+            "This marketing website does not create accounts or collect payment details. Accounts and subscriptions are handled in the Millions Mail app."
           ]
         },
         {
           "heading": "Contact",
           "paragraphs": [
-            "To have your email removed from the waitlist, reply to any message we send you or reach us through the contact page."
+            "For questions about your information, reach us through the contact page."
           ]
         }
       ]
@@ -195,13 +163,13 @@
       "sections": [
         {
           "paragraphs": [
-            "These terms apply to this marketing website. They will be replaced with a complete agreement before the product is generally available."
+            "These terms apply to this marketing website and your use of Millions Mail. TODO-REVIEW: confirm with counsel."
           ]
         },
         {
           "heading": "The service",
           "paragraphs": [
-            "Millions Mail is not yet generally available. Browsing this site or joining the waitlist does not create a paid subscription or a guaranteed launch date."
+            "Millions Mail is available at app.millions-mail.com. Browsing this site does not create an account or a paid subscription."
           ]
         },
         {
@@ -213,7 +181,7 @@
         {
           "heading": "No warranty",
           "paragraphs": [
-            "The site is provided as-is while the product is in development. Features described on this site may change before launch."
+            "The site is provided as-is. Features described on this site may change over time."
           ]
         },
         {

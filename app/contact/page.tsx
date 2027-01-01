@@ -1,5 +1,5 @@
 import { Mail } from "lucide-react";
-import { ButtonLink } from "@/components/ui/button";
+import { ContactForm } from "@/components/marketing/contact-form";
 import { content } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
@@ -28,9 +28,14 @@ export default function ContactPage() {
           </span>
         </a>
 
-        <ButtonLink href={page.cta.href} className="mt-6">
-          {page.cta.label}
-        </ButtonLink>
+        <div className="mt-10">
+          <h2 className="text-xl font-semibold tracking-tight">Send us a message</h2>
+          <p className="mt-2 text-sm text-muted-foreground">Prefer a form? Tell us what you need and we&apos;ll reply by email.</p>
+          <div className="mt-5">
+            <ContactForm />
+          </div>
+        </div>
+
       </div>
     </main>
   );

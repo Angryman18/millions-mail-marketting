@@ -177,9 +177,12 @@ export const comparisonRows: { feature: string; values: (string | boolean)[] }[]
   { feature: "Scheduled sends in your time zone", values: [true, true, true, true] },
 ];
 
+/** Where sign-in and sign-up live. */
+export const appUrl = "https://app.millions-mail.com";
+
 export const home = {
   hero: {
-    badge: "Private beta · launching soon",
+    badge: "Now live · 5,000 emails free every month",
     title: "Send millions.",
     titleAccent: "Pay pennies.",
     description: {
@@ -252,13 +255,13 @@ export const home = {
           "Yes. The Free plan includes 5,000 emails a month, 2,000 contacts and 2 mail servers, so you can try the full workflow on your own SMTP before upgrading.",
       },
       {
-        question: "When does the beta open?",
-        answer: "Soon. Join the waitlist and we'll email you the moment your spot is ready.",
+        question: "How do I get started?",
+        answer: "Create a free account at app.millions-mail.com, connect your Amazon SES or SMTP server, and send your first campaign in minutes.",
       },
     ],
   },
   finalCta: {
     title: "Stop paying for the size of your list.",
-    description: "Join the waitlist and be first to send at Amazon SES prices.",
+    description: "Start free and send at Amazon SES prices.",
   },
 };
