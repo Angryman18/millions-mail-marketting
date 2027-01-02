@@ -181,10 +181,13 @@ export const comparisonRows: { feature: string; values: (string | boolean)[] }[]
 export const appUrl = "https://app.millions-mail.com";
 
 export const home = {
+  /** ISO date of the last meaningful homepage change, used by the sitemap. */
+  updated: "2027-01-02",
   hero: {
     badge: "Now live · 5,000 emails free every month",
     title: "Send millions.",
     titleAccent: "Pay pennies.",
+    subtitle: "The email marketing platform that sends at Amazon SES prices.",
     description: {
       lead: "Don't let email platforms",
       loot: "loot you for hundreds of dollars",
@@ -203,7 +206,7 @@ export const home = {
     title: "Same 200,000 emails. Wildly different bills.",
     description: "50,000 contacts and 4 campaigns a month, at public list prices with monthly billing.",
     footnote:
-      "List prices from each vendor's pricing page, monthly billing, checked December 2026. SES at $0.10 per 1,000 emails, excluding attachment data and optional dedicated IPs. Sendy hosting estimated at $10/month. Prices change, so check each vendor before deciding.",
+      "List prices from each vendor's pricing page, monthly billing, checked December 2026. SES at the à la carte rate of $0.10 per 1,000 emails (new AWS accounts start at $0.16 until switched), excluding attachment data and optional dedicated IPs. Sendy hosting estimated at $10/month. Prices change, so check each vendor before deciding.",
   },
   calculator: {
     kicker: "Loot calculator",
@@ -237,7 +240,7 @@ export const home = {
       {
         question: "Who bills me for sending?",
         answer:
-          "Your SMTP provider bills you directly. With SES that's $0.10 per 1,000 emails, paid to AWS. Millions Mail only charges the flat plan fee, which never depends on how many emails you send.",
+          "Your SMTP provider bills you directly. With SES that's $0.10 per 1,000 emails on à la carte pricing, paid to AWS. New SES accounts start on the AWS Essentials plan at $0.16 per 1,000, and you can switch to à la carte at any time in the AWS console. Millions Mail only charges the flat plan fee, which never depends on how many emails you send.",
       },
       {
         question: "How is this different from Sendy?",

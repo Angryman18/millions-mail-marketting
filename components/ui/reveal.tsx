@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useInView, useMotionValue, useReducedMotion, useSpring } from "motion/react";
+import { animate, motion, useInView, useMotionValue, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
@@ -30,7 +30,7 @@ export function Reveal({
   );
 }
 
-/** Counts up to `value` when scrolled into view. */
+/** Counts up to `value` when scrolled into view. The server renders the final value, so crawlers never see 0. */
 export function CountUp({
   value,
   prefix = "",
@@ -46,29 +46,30 @@ export function CountUp({
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
-  const motionValue = useMotionValue(0);
-  const spring = useSpring(motionValue, { stiffness: 60, damping: 20 });
+  const reduce = useReducedMotion();
+  const motionValue = useMotionValue(value);
   const format = (n: number) =>
     `${prefix}${n.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}${suffix}`;
-  const [display, setDisplay] = useState(() => format(0));
+  const [current, setCurrent] = useState(value);
+
+  useEffect(() => motionValue.on("change", setCurrent), [motionValue]);
 
   useEffect(() => {
-    if (inView) motionValue.set(value);
-  }, [inView, value, motionValue]);
-
-  useEffect(
-    () =>
-      spring.on("change", (latest) =>
-        setDisplay(
-          `${prefix}${latest.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}${suffix}`,
-        ),
-      ),
-    [spring, prefix, suffix, decimals],
-  );
+    if (reduce) {
+      motionValue.set(value);
+      return;
+    }
+    if (!inView) {
+      motionValue.set(0);
+      return;
+    }
+    const controls = animate(motionValue, value, { type: "spring", stiffness: 60, damping: 20 });
+    return () => controls.stop();
+  }, [inView, reduce, value, motionValue]);
 
   return (
     <span ref={ref} className={cn("tabular", className)}>
-      {display}
+      {format(current)}
     </span>
   );
 }

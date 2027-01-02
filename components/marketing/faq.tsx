@@ -1,7 +1,7 @@
 "use client";
 
 import { Plus } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
+import { motion } from "motion/react";
 import { useId, useState } from "react";
 import { SectionHeading } from "@/components/marketing/section-heading";
 import { Reveal } from "@/components/ui/reveal";
@@ -31,21 +31,18 @@ function FaqItem({ question, answer }: { question: string; answer: string }) {
           />
         </button>
       </h3>
-      <AnimatePresence initial={false}>
-        {open ? (
-          <motion.div
-            id={id}
-            role="region"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="overflow-hidden"
-          >
-            <p className="pb-6 text-sm leading-relaxed text-muted-foreground">{answer}</p>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+      {/* Always rendered, so crawlers that don't run JavaScript can read the answers. */}
+      <motion.div
+        id={id}
+        role="region"
+        inert={!open}
+        initial={false}
+        animate={{ height: open ? "auto" : 0, opacity: open ? 1 : 0 }}
+        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+        className="overflow-hidden"
+      >
+        <p className="pb-6 text-sm leading-relaxed text-muted-foreground">{answer}</p>
+      </motion.div>
     </div>
   );
 }

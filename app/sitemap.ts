@@ -1,15 +1,14 @@
 import type { MetadataRoute } from "next";
+import { guidePath, guides } from "@/content/guides";
+import { home } from "@/content/home";
 import { content, siteUrl } from "@/lib/content";
 
+/** `lastModified` is only set where we track a real date: search engines ignore it once it proves unreliable. */
 export default function sitemap(): MetadataRoute.Sitemap {
   const { contact, privacy, terms, refunds } = content.pages;
-  const lastModified = new Date();
-
   return [
-    { url: `${siteUrl}/`, lastModified, changeFrequency: "weekly", priority: 1 },
-    { url: `${siteUrl}${contact.path}`, lastModified, changeFrequency: "monthly", priority: 0.5 },
-    { url: `${siteUrl}${privacy.path}`, lastModified, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${siteUrl}${terms.path}`, lastModified, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${siteUrl}${refunds.path}`, lastModified, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${siteUrl}/`, lastModified: home.updated },
+    ...guides.map((guide) => ({ url: `${siteUrl}${guidePath(guide)}`, lastModified: guide.updated })),
+    ...[contact, privacy, terms, refunds].map((page) => ({ url: `${siteUrl}${page.path}` })),
   ];
 }
