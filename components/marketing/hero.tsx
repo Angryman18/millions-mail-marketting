@@ -29,7 +29,8 @@ export function Hero() {
             <h1 className="heading-xl mt-6">
               {hero.title}
               <br />
-              <span className="text-shimmer">{hero.titleAccent}</span>
+              <span className="text-shimmer">{hero.titleAccent}</span>{" "}
+              <span className="mt-5 block text-xl leading-snug font-semibold tracking-tight md:text-2xl">{hero.subtitle}</span>
             </h1>
           </Reveal>
           <Reveal delay={0.16}>

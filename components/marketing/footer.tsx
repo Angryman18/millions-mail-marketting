@@ -6,7 +6,7 @@ export function Footer() {
   const { footer, site } = content;
   return (
     <footer className="border-t bg-background">
-      <div className="container-site grid gap-12 py-16 md:grid-cols-[1.4fr_repeat(3,1fr)]">
+      <div className="container-site grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_repeat(4,1fr)]">
         <div>
           <Logo name={site.name} />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">{footer.blurb}</p>
@@ -54,7 +54,7 @@ export function Footer() {
       </div>
       <div className="border-t">
         <p className="container-site py-6 text-xs text-muted-foreground">
-          {footer.copyright.replace("{year}", String(new Date().getFullYear()))} Mailchimp, beehiiv, Sendy and Amazon SES
+          {footer.copyright.replace("{year}", String(new Date().getFullYear()))} Mailchimp, beehiiv, Kit, MailerLite, Sendy and Amazon SES
           are trademarks of their respective owners.
         </p>
       </div>

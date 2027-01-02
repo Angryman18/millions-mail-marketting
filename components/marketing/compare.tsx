@@ -2,6 +2,7 @@
 
 import { Check, ExternalLink, Minus, TrendingDown } from "lucide-react";
 import { motion } from "motion/react";
+import Link from "next/link";
 import { SectionHeading } from "@/components/marketing/section-heading";
 import { BrandLogo } from "@/components/ui/brand-logo";
 import { CountUp, Reveal } from "@/components/ui/reveal";
@@ -179,6 +180,18 @@ export function Compare() {
             </table>
           </div>
         </Reveal>
+
+        <p className="mt-6 text-sm text-muted-foreground">
+          Go deeper:{" "}
+          <Link href="/pricing/mailchimp" className="font-medium text-foreground underline underline-offset-4 hover:text-primary">
+            Mailchimp pricing by list size
+          </Link>{" "}
+          or{" "}
+          <Link href="/alternatives/mailchimp" className="font-medium text-foreground underline underline-offset-4 hover:text-primary">
+            the best Mailchimp alternatives
+          </Link>
+          .
+        </p>
 
         <p className="mt-6 max-w-4xl text-xs leading-relaxed text-muted-foreground">
           {compare.footnote}{" "}

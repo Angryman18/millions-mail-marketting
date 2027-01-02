@@ -2,8 +2,8 @@
   "site": {
     "name": "Millions Mail",
     "tagline": "Send millions. Pay pennies.",
-    "title": "Millions Mail — Email campaigns at Amazon SES prices",
-    "description": "Run newsletters and email campaigns on Amazon SES or any SMTP server for $0.10 per 1,000 emails. Drag-and-drop builder, scheduling, rate limiting and live reports, without Mailchimp-sized bills.",
+    "title": "Email Marketing Platform at Amazon SES Prices — Millions Mail",
+    "description": "Email marketing platform for newsletters and bulk campaigns. Send through Amazon SES or any SMTP from $0.10 per 1,000 emails, plus a flat $10 a month. Free plan.",
     "locale": "en_US",
     "language": "en",
     "themeColor": "#ffffff",
@@ -79,6 +79,35 @@
         ]
       },
       {
+        "title": "Compare",
+        "links": [
+          {
+            "href": "/alternatives/mailchimp",
+            "label": "Mailchimp alternatives"
+          },
+          {
+            "href": "/pricing/mailchimp",
+            "label": "Mailchimp pricing"
+          },
+          {
+            "href": "/guides/cheapest-email-marketing",
+            "label": "Cheapest email marketing"
+          },
+          {
+            "href": "/guides/bulk-email-marketing",
+            "label": "Bulk email marketing"
+          },
+          {
+            "href": "/guides/amazon-ses-email-marketing",
+            "label": "Amazon SES guide"
+          },
+          {
+            "href": "/#calculator",
+            "label": "Cost calculator"
+          }
+        ]
+      },
+      {
         "title": "Company",
         "links": [
           {
@@ -136,7 +165,7 @@
       "sections": [
         {
           "paragraphs": [
-            "This page describes what this marketing website collects. TODO-REVIEW: extend with how the Millions Mail app handles account, payment and campaign data."
+            "This page describes what this marketing website collects."
           ]
         },
         {
@@ -163,7 +192,7 @@
       "sections": [
         {
           "paragraphs": [
-            "These terms apply to this marketing website and your use of Millions Mail. TODO-REVIEW: confirm with counsel."
+            "These terms apply to this marketing website and your use of Millions Mail."
           ]
         },
         {
